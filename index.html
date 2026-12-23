@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#230d24">
+<meta name="description" content="在胶片与金色舞台之间，跟着 Olivia Rodrigo 的 Expectations 轻触转向。九个练习起点，支持触屏和键盘。">
+<meta property="og:title" content="Expectations · 跳舞的线饭制">
+<meta property="og:image" content="https://lelama669-png.github.io/expectations/scene.jpg">
+<title>Expectations · Olivia Rodrigo</title>
+<link rel="icon" href="emblem.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="scene.jpg">
+<link rel="stylesheet" href="play.css">
+<script src="pack.js" defer></script>
+<script src="play.js" defer></script>
+</head>
+<body class="expectations" data-mode="Loading">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.8q0-1.7 1.55-.88l12.1 7.2q1.5.88 0 1.76l-12.1 7.2Q6 21 6 19.2z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="i-practice" viewBox="0 0 24 24"><path d="M6 5H4v14h2M18 5h2v14h-2M9 10v4m3-7v10m3-7v4"/></symbol>
+ <symbol id="i-demo" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M10 9v6l5-3Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.8" d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="i-turn" viewBox="0 0 32 32"><rect x="9" y="4" width="14" height="24" rx="2.5" transform="rotate(-45 16 16)"/><path d="M3 20a10 10 0 0 0 9 9m-4-4 4 4-4 2M29 12a10 10 0 0 0-9-9m4 4-4-4 4-2"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 5l-7 7 7 7M4 12h17"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol>
+</svg>
+<main id="stage">
+ <div id="view"><canvas id="canvas" tabindex="-1" aria-label="关卡画面，点击或按空格转向"></canvas></div>
+ <section id="cover">
+  <div class="art" aria-hidden="true"></div>
+  <header>
+   <span class="mark"><img alt="" src="emblem.svg">跳舞的线 <b>饭制</b></span>
+   <div class="tools">
+    <button id="guide" class="round" title="玩法与制作信息" aria-label="玩法与制作信息"><svg><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4" stroke-width="2.2"/></svg></button>
+    <button id="full" class="round" hidden title="全屏" aria-label="全屏"><svg><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/></svg></button>
+   </div>
+  </header>
+  <div id="entry">
+   <div class="artist">Olivia Rodrigo</div>
+   <h1 aria-label="Expectations"><span>expectations</span></h1>
+   <div class="subtitle">迟到的合影</div>
+   <div class="actions">
+    <div id="loading" role="status"><div id="meter"><i></i></div><span id="status">正在准备关卡</span><button hidden class="primary" id="retry">重新载入</button></div>
+    <div id="choices" hidden>
+     <button id="start" class="primary" data-action="play" disabled><svg><use href="#i-play"/></svg>开始游戏</button>
+     <button id="practice" class="quiet" data-action="practice"><svg><use href="#i-practice"/></svg>分段练习</button>
+     <button id="demo" class="quiet" data-action="demo"><svg><use href="#i-demo"/></svg>自动演示</button>
+    </div>
+    <p class="rotate"><svg><use href="#i-turn"/></svg>将手机横过来开始游戏</p>
+   </div>
+  </div>
+  <footer><div id="hint"><span class="desk">跟随节拍点击画面或按空格键转向</span><span class="touch">跟随节拍轻点屏幕转向</span></div><div class="extra"><button data-action="encore">双线演示 ↗</button></div></footer>
+ </section>
+ <div id="panel" class="overlay" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="caption">
+   <button id="close" class="round" aria-label="返回"><svg><use href="#i-close"/></svg></button>
+   <div id="caption"></div>
+   <div id="notes" hidden>
+    <p>沿着青线穿过剧院。短促连打可以交替按 Z 和 X。失误后轻点画面回到存档点，也可以从九个片段中挑一段练习。看自动演示时，点「接管」就能自己玩。</p>
+    <p>手机建议用 Safari 或系统浏览器横屏打开。轻点画面转向，电脑可用空格键转向，按 P 暂停。</p>
+    <p class="credit">Olivia Rodrigo · Expectations<br>非官方饭制关卡　<a href="credits.txt" target="_blank" rel="noopener">素材与字体署名 ↗</a></p>
+   </div>
+   <div id="sections" hidden><button data-action="section-0"><time>0:28</time>旅馆<span>›</span></button><button data-action="section-1"><time>0:49</time>电话<span>›</span></button><button data-action="section-2"><time>1:08</time>剧院<span>›</span></button><button data-action="section-6"><time>1:11</time>空座留票<span>›</span></button><button data-action="section-3"><time>1:40</time>琴腹<span>›</span></button><button data-action="section-7"><time>1:55</time>翻面化蝶<span>›</span></button><button data-action="section-4"><time>2:09</time>星钟<span>›</span></button><button data-action="section-5"><time>3:03</time>展翼<span>›</span></button><button data-action="section-8"><time>3:29</time>单人票<span>›</span></button></div>
+  </section>
+ </div>
+ 
+ <div id="switch" class="overlay" hidden><span id="switchText">正在准备场景</span></div>
+ <div id="turn" class="overlay" hidden><p><svg><use href="#i-turn"/></svg>请横过手机继续</p></div>
+</main>
+</body>
+</html>
